@@ -10,15 +10,23 @@ import time
 import threading
 import random
 
-#透過此API，可將機器的錯誤狀態復原，(假設機器被修好...)
+#透過此API，可讓指定機器繼續執行被暫停的任務 (搭配 Pause.py 使用)
+#Resume the paused mission of the given robot (used with Pause.py)
 
-for i in range(1):        
+for i in range(1):
     #print("start_time=", time.strftime("%a %b %d %H:%M:%S %Y", time.localtime(time.time()+(i*60)) ) )
     url = "http://127.0.0.1:6600"+"/resume_mission_by_robot"
-    payload = { 
-                "robot_name":"msi_simulator_b",
-                "userid": 15938
+    payload = {
+                "robot_name":"msi_a",     # 格式為str，機器名稱 / str, robot name
+                "userid": 15938           # 格式為int，使用者id / int, userid
               }
-    r = requests.post(url, data=json.dumps(payload)) 
-    print("r.text=", r.text)    
-    time.sleep(2.0)  
+    r = requests.post(url, data=json.dumps(payload))
+
+    # 回傳資料格式 / Response format
+    # {
+    #     'result': 'success',   # 'success' 或 'fail' / 'success' or 'fail'
+    #     'value': 'success'     # 'success'         => 成功 / succeeded
+    #                            # 'robot not found' => 找不到指定的機器 / the given robot is not found
+    # }
+    print("r.text=", r.text)
+    time.sleep(2.0)

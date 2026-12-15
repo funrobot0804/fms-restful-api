@@ -10,40 +10,48 @@ import time
 import threading
 import random
 
+# 取得機器人剩下的工作時間
+# Get the remaining working time of a robot
 url = "http://127.0.0.1:6600"+"/get_workingtime"
 payload = {
-            "robot_name":"msi_simulator_D",   # "robot_name" - 回傳 '給定名稱' 的機器人剩下工作時間
-                                                  
+            "robot_name":"msi_a",   # "robot_name" - 回傳 '給定名稱' 的機器人剩下工作時間
+                                    # "robot_name" - return the remaining working time of the robot with this name
+
             }
-r = requests.post(url, data=json.dumps(payload))  
+r = requests.post(url, data=json.dumps(payload))
 
 # 回傳的字串
+# Print the raw response text
 print(r.text)
 
 # 如果POST的JSON格式沒有錯誤，其指令回傳為JSON資料格式
-# 若不是，則上面的輸入格式有誤 
+# 若不是，則上面的輸入格式有誤
+# If the POSTed JSON is valid, the response is in JSON format.
+# If not, the input above is wrong.
 try:
-    json_data = r.json()  
-    
+    json_data = r.json()
+
     '''
-    回傳資料格式
+    回傳資料格式 / Response format
     {
-        'result':'success',          # 會有'success'和'fail'兩字串，'success'代表console端沒錯誤，'fail'代表console端可能有錯誤
-        
-        'value':'600'                # 格式為int，單位為秒
-        }        
+        'result':'success',          # 'success' => 找到機器 / the robot is found
+                                     # 'fail'    => 找不到機器 / the robot is not found
+
+        'value':600                  # 格式為int，單位為秒；找不到機器時為 0
+                                     # int, unit: seconds; 0 when the robot is not found
+        }
     '''
-    
+
     result = json_data['result']
     print("result=", result)
     print("----------")
-    
+
     value = json_data['value']
     print("value ==> ", value)
     print("----------")
- 
 
 
-            
-except:                      
-    print("The POST JSON format has error!")             
+
+
+except:
+    print("The POST JSON format has error!")

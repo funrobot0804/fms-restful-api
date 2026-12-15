@@ -10,58 +10,53 @@ import time
 import threading
 import random
 
-
+# 新增、更新或刪除console地圖上顯示的drone物件
+# Add, update or delete a drone object shown on the console map
 url = "http://127.0.0.1:6600"+"/set_drone"
-payload = { "act":"None",            # "None" -> 新增, 更新
-                                     # "DEL" ->  將drone刪除
-            "x": 0.0,              
-            "y": 0.0,
-            "battery": 81,
+payload = { "act":"None",            # "None" -> 新增, 更新 / add or update
+                                     # "DEL" ->  將drone刪除 / delete the drone
+            "x": 0.0,                # 格式為float，地圖座標，單位為m / float, map coordinate, unit: m
+            "y": 0.0,                # 格式為float，地圖座標，單位為m / float, map coordinate, unit: m
+            "a": -1.57,              # 格式為float，單位為rad，可省略(預設0.0) / float, unit: rad, optional (default 0.0)
+            "battery": 81,           # 電量 / battery level
             "id": "A2"               # drone的ID, 不同的ID會再新增1個drone的物件
+                                     # drone ID; a different ID adds another drone object
           }
-r = requests.post(url, data=json.dumps(payload))   
-time.sleep(2.0) 
+r = requests.post(url, data=json.dumps(payload))
+time.sleep(2.0)
 
 # 回傳的字串
+# Print the raw response text
 print(r.text)
 
 # 如果POST的JSON格式沒有錯誤，其指令回傳為JSON資料格式
-# 若不是，則上面的輸入格式有誤 
+# 若不是，則上面的輸入格式有誤
+# If the POSTed JSON is valid, the response is in JSON format.
+# If not, the input above is wrong.
 try:
-    json_data = r.json()  
-    
+    json_data = r.json()
+
     '''
-    回傳資料格式
+    回傳資料格式 / Response format
     {
-        'result':'success',          # 會有'success'和'fail'兩字串，'success' 代表任務新增成功
-                                     #                              'fail'    代表任務新增失敗
-                                     # 
-                                     #
-                                     
-        'value': 3                   # 有可能是'數字'或'字串'
-                                     # 數字 0,1,2,3... => 指派成功的task id
-                                     # 字串 "xxxxx" => 無法指派的原因                                     
-                                     #      "task array type error" => task_arr的格式有誤   
-                                     #      "task array empty" => task_arr是空的
-                                     #      "task start time in past" => 指派任務的時間是在"過去"
-                                     #      "taskManager loop dead lock" => console的task manager當了
-                                     #      "robot error" => AGV有錯誤，無法指派
-                                     #      "reserver overlap" => 指派的任務時間與其他任務重疊，無法指派
-                                     #      "no robot" => 無空閒的AGV在指定的時間可以指派       
-            
-        }                            
-        
-                 
+        'result':'success',          # 'success' => 已收到並排入處理 / received and queued
+                                     # 'fail'    => POST的內容不是合法JSON / the POST body is not valid JSON
+
+        'value': 'success'           # 'success' 或錯誤訊息 "Cannot parse JSON, the format is wrong!"
+                                     # 'success' or the error message "Cannot parse JSON, the format is wrong!"
+        }
+
+
     '''
-    
+
     result = json_data['result']
     print("result=", result)
     print("----------")
-    
+
     value = json_data['value']
     print("value=", value)
     print("----------")
-    
-            
-except:                      
-    print("The POST JSON format has error!")  
+
+
+except:
+    print("The POST JSON format has error!")
