@@ -31,26 +31,37 @@ payload = { "start_time":float( time.time() ),    # 格式為float，西元1970�
                                                   # str, robot name. If given, only the robot with this name is chosen
                                                   # Empty string "" means not specified, the console picks a robot
 
-            # MoveTo_AlongRailSingle指令格式
-            # MoveTo_AlongRailSingle command format
+            # MoveTo_TrafficRailSingle指令格式
+            # MoveTo_TrafficRailSingle command format
             #
-            # AMR沿著指定的單一軌跡移動，並前往指定目的地，使用'目的地名稱'
-            # The AMR moves along one given rail and goes to the given target by 'target name'
+            # 規劃方式與MoveTo_TrafficNetwork相同，但會將途中使用的所有鐵軌合併為一條，AMR以一個步驟走完，並前往指定目的地
+            # 使用前須先在FMS設定該地圖的Traffic Network
+            # Same path planning as MoveTo_TrafficNetwork, but all used rails are merged into one,
+            # so the AMR goes to the given target in a single step.
+            # The Traffic Network of the map must be set in FMS first.
             #
-            # ["MoveTo_AlongRailSingle", [<目的地名稱>,<目的地所在樓層>,<軌跡名稱>],<行走方式>]
-            # ["MoveTo_AlongRailSingle", [<目的地名稱>,<目的地所在樓層>,<軌跡名稱>]]
-            # ["MoveTo_AlongRailSingle", [<target name>,<floor of the target>,<rail name>],<move method>]
-            # ["MoveTo_AlongRailSingle", [<target name>,<floor of the target>,<rail name>]]
+            # ["MoveTo_TrafficRailSingle", [<目的地名稱>,<目的地所在樓層>]]
+            # ["MoveTo_TrafficRailSingle", [<目的地名稱>,<目的地所在樓層>],<行走方式>]
+            # ["MoveTo_TrafficRailSingle", [<目的地名稱>,<目的地所在樓層>],<行走方式>,<extra_cmd>]
+            # ["MoveTo_TrafficRailSingle", [<target name>,<floor of the target>]]
+            # ["MoveTo_TrafficRailSingle", [<target name>,<floor of the target>],<move method>]
+            # ["MoveTo_TrafficRailSingle", [<target name>,<floor of the target>],<move method>,<extra_cmd>]
             #
-            # <行走方式> : 可填可不填 / optional
+            # <行走方式> : 可填可不填，預設為"Rail" / optional, default is "Rail"
             # <move method>
             #              "Path": 使用FollowPath的行走方式 (主動繞開障礙物)
             #                      move like FollowPath (actively goes around obstacles)
             #              "Rail": 使用FollowRail的行走方式 (等待障礙物消失)
             #                      move like FollowRail (waits until the obstacle is gone)
-            "task_arr":[ ["MoveTo_AlongRailSingle",["origin","sharp_city@1F","track_1"]],
-                         ["MoveTo_AlongRailSingle",["origin","sharp_city@1F","track_1"],"Path"],
-                         ["MoveTo_AlongRailSingle",["origin","sharp_city@1F","track_1"],"Rail"]
+            #
+            # <extra_cmd> : 可填可不填，套用於整條合併後的鐵軌，沒填或空字串""則使用AMR自己的預設值
+            #               各鐵軌及目的地自己的ai_cmd不會被使用
+            #               optional, used for the whole merged rail. If omitted or "", the AMR uses its own default values.
+            #               The ai_cmd of each rail and of the target is not used.
+            "task_arr":[ ["MoveTo_TrafficRailSingle",["origin","sharp_city@1F"]],
+                         ["MoveTo_TrafficRailSingle",["origin","sharp_city@1F"],"Path"],
+                         ["MoveTo_TrafficRailSingle",["origin","sharp_city@1F"],"Rail",""],
+                         ["MoveTo_TrafficRailSingle",["origin","sharp_city@1F"],"Rail","@pf_LR:0.05#"]
                        ]
             }
 r = requests.post(url, data=json.dumps(payload))

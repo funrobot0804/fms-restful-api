@@ -10,9 +10,8 @@ import time
 import threading
 import random
 
-# 根據交通管理設定，有時候派遣系統會自動計算產生軌跡，透過此API，只可將'手動規劃'的軌跡抓出來
-# Depending on the traffic settings, the dispatch system may generate rails automatically;
-# this API only returns the 'manually planned' rails
+# 取得所有軌跡；若只要 "Add Traffic Network" 中被加入的軌跡，請用 /get_rail_traffic
+# Get all rails; use /get_rail_traffic to get only the rails added in "Add Traffic Network"
 
 url = "http://127.0.0.1:6600"+"/get_rail"
 payload = {

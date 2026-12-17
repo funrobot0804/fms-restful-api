@@ -12,6 +12,8 @@ import random
 
 # 取得機器人剩下的工作時間
 # Get the remaining working time of a robot
+# 只有任務排程會設定此時間，透過 /set_mission 派的任務不會更新它 (通常會得到 0)
+# Only scheduled missions set this time; missions sent by /set_mission do not update it (usually 0)
 url = "http://127.0.0.1:6600"+"/get_workingtime"
 payload = {
             "robot_name":"msi_a",   # "robot_name" - 回傳 '給定名稱' 的機器人剩下工作時間

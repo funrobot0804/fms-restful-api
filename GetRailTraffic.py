@@ -10,14 +10,13 @@ import time
 import threading
 import random
 
-# 根據交通管理設定，有時候派遣系統會自動計算產生軌跡，透過此API，可將'所有'的軌跡抓出來
-# Depending on the traffic settings, the dispatch system may generate rails automatically;
-# this API returns 'all' rails
+# 只取得 "Add Traffic Network" 中被加入的軌跡；若要所有軌跡，請用 /get_rail
+# Get only the rails added in "Add Traffic Network"; use /get_rail to get all rails
 
 url = "http://127.0.0.1:6600"+"/get_rail_traffic"
 payload = {
-            "option":"all",   # "all"  - 回傳 '全部' 的軌跡(鐵軌) (目前只支援 "all")
-                              # "all"  - return all rails (only "all" is supported now)
+            "option":"all",   # "all"  - 回傳 '全部' 被加入的軌跡(鐵軌) (目前只支援 "all")
+                              # "all"  - return all added rails (only "all" is supported now)
             }
 r = requests.post(url, data=json.dumps(payload))
 

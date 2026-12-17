@@ -17,6 +17,8 @@ payload = {
 
             "robot_name": "msi_a",           # 格式為str，機器名稱 / str, robot name
             "filename": "my_info.txt",       # 格式為str，檔案名稱 / str, file name
+                                             # 不可包含 "/", "\" 或 "..", UTF-8 長度上限 106 bytes
+                                             # must not contain "/", "\" or "..", at most 106 bytes in UTF-8
             "text": "My_Test_Text"           # 格式為str，要寫入的內容 / str, content to write
 
             }
@@ -50,6 +52,7 @@ try:
                                      # String "xxxxx" => reason of the failure
                                      #   "write file failed" => 寫入檔案失敗 / failed to write the file
                                      #   "robot not found"   => 找不到指定的機器 / the given robot is not found
+                                     #   "filename format error" => 檔案名稱不合法 / the file name is not allowed
 
 
         }

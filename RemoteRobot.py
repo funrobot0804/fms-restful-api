@@ -20,8 +20,8 @@ payload = {
                                         # str, direction, must be "Forward", "Backward", "Left" or "Right" (case-sensitive)
             "speed": 0.4,               # 目前console不會使用此值，速度固定 (前後 0.3 m/s，左右 0.2 rad/s)
                                         # not used by the console now, the speed is fixed (forward/backward 0.3 m/s, left/right 0.2 rad/s)
-            "userid": 15938             # 格式為int，下命令者的userid，必填 (沒有給會回傳純文字 'fail')
-                                        # int, userid of the person who sends the command, required (without it the plain text 'fail' is returned)
+            "userid": 15938             # 格式為int，下命令者的userid，必填
+                                        # int, userid of the person who sends the command, required
           }
 
 r = requests.post(url, data=json.dumps(payload))
@@ -40,13 +40,18 @@ try:
     '''
     回傳資料格式 / Response format
     {
-        'result':'success',          # 'success': 代表命令成功 / the command succeeded
-                                     # 'robot_name format error': robot_name 不是字串 / robot_name is not a string
-                                     # 'direction format error':  direction 不是字串 / direction is not a string
-                                     # 'userid format error':     userid 不是int / userid is not an int
-                                     # 'robot not found': 找不到對應的機器人 / the robot is not found
+        'result':'success',          # 'success': 命令已被接受 / the command is accepted
+                                     # 'fail':    命令沒有執行 / the command is not executed
 
-        'value': 1                   # 格式為int，成功為1，失敗為0 / int, 1 on success, 0 on failure
+        'value': 1                   # 成功為1，失敗為原因字串 / 1 on success, the reason (string) on failure
+                                     #   "robot_name not found", "direction not found", "userid not found"
+                                     #       => 缺少該參數 / the parameter is missing
+                                     #   "robot_name format error", "direction format error", "userid format error"
+                                     #       => 參數格式錯誤 / the parameter is invalid
+                                     #   "robot not found"       => 找不到對應的機器人 / the robot is not found
+                                     #   "robot is disconnected" => 機器人離線 / the robot is disconnected
+                                     #   "mission manager is not running" => 任務管理未啟動 / Mission Manager is not started
+                                     #   "command too frequent"  => 距離上一個命令不到0.2秒 / less than 0.2 s after the previous command
         }
     '''
 

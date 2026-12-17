@@ -17,6 +17,8 @@ payload = {
 
             "robot_name": "msi_a",         # 格式為str，機器名稱 / str, robot name
             "filename": "my_info.txt"      # 格式為str，檔案名稱 / str, file name
+                                           # 不可包含 "/", "\" 或 "..", UTF-8 長度上限 106 bytes
+                                           # must not contain "/", "\" or "..", at most 106 bytes in UTF-8
             }
 r = requests.post(url, data=json.dumps(payload))
 
@@ -36,10 +38,10 @@ try:
     {
         'text': "My Test Text !!"    # '字串'，取得的Text
                                      # '檔案字串' -> 成功
-                                     # 空字串 -> 失敗
+                                     # 空字串 -> 失敗或檔案是空的，請以 'result' 判斷
                                      # str, the text that was read
                                      # file content -> succeeded
-                                     # empty string -> failed
+                                     # empty string -> failed or the file is empty, check 'result'
 
 
         'result':'success',          # 會有'success'和'fail'兩字串，'success' 代表read_text成功
@@ -56,6 +58,7 @@ try:
                                      # String "xxxxx" => reason of the failure
                                      #   "read file failed" => 讀取檔案失敗 / failed to read the file
                                      #   "robot not found"  => 找不到指定的機器 / the given robot is not found
+                                     #   "filename format error" => 檔案名稱不合法 / the file name is not allowed
 
 
         }

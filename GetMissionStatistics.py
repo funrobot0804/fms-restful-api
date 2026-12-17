@@ -34,6 +34,7 @@ try:
                                      # 'success' => no error on the console side; on a console error the plain text 'fail' (not JSON) is returned
 
         'value':{                    # key 為任務起始樓層 / key is the start floor of the missions
+                                     # 任務管理從未啟動過時為空的 {} / empty {} if Mission Manager has never been started
                     "1F": {"running": 2, "finish": 15},   # running: 執行中的任務數 / number of running missions
                     "2F": {"running": 0, "finish": 7}     # finish:  已完成的任務數 / number of finished missions
                 }

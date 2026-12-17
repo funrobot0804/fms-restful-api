@@ -14,7 +14,7 @@ import random
 # Add, update or delete a drone object shown on the console map
 url = "http://127.0.0.1:6600"+"/set_drone"
 payload = { "act":"None",            # "None" -> 新增, 更新 / add or update
-                                     # "DEL" ->  將drone刪除 / delete the drone
+                                     # "Del" ->  將drone刪除 (不分大小寫) / delete the drone (case-insensitive)
             "x": 0.0,                # 格式為float，地圖座標，單位為m / float, map coordinate, unit: m
             "y": 0.0,                # 格式為float，地圖座標，單位為m / float, map coordinate, unit: m
             "a": -1.57,              # 格式為float，單位為rad，可省略(預設0.0) / float, unit: rad, optional (default 0.0)
@@ -39,7 +39,9 @@ try:
     '''
     回傳資料格式 / Response format
     {
-        'result':'success',          # 'success' => 已收到並排入處理 / received and queued
+        'result':'success',          # 'success' => 已收到並排入處理，不代表地圖上已更新 (例如console沒有選取機器時會略過新增、更新)
+                                     #              received and queued, it does not mean the map is updated
+                                     #              (e.g. add / update is skipped when no robot is selected on the console)
                                      # 'fail'    => POST的內容不是合法JSON / the POST body is not valid JSON
 
         'value': 'success'           # 'success' 或錯誤訊息 "Cannot parse JSON, the format is wrong!"
